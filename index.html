@@ -842,7 +842,7 @@ const metricas = [
 const casesAnuncio = [
   {
     marca: "Vídeo UGC para a marca Gocase (Bolsa Joy)",
-    destaque: "1 vídeo", destaqueRotulo: "virou referência de vendas no TikTok Shop", destaqueRotuloEn: "became the sales reference on TikTok Shop",
+    destaque: "Referência em vendas", destaqueEn: "Sales reference", destaqueRotulo: "", destaqueRotuloEn: "",
     contexto: ["As vendas da bolsa dispararam no site da Gocase", "A marca transformou o meu vídeo na referência oficial da campanha"],
     contextoEn: ["Sales of the bag took off on the Gocase website", "The brand turned my video into the official reference for the campaign"],
     numeros: [
@@ -1102,7 +1102,7 @@ function montarListas() {
     return `<li class="caso cartao revelar">
       <div class="caso-texto">
         <p class="caso-marca">${c.logo ? `<img class="caso-logo" src="${esc(c.logo)}" alt="${esc(c.marca)}" width="200" height="200" loading="lazy">` : `<span>${esc(c.marca)}</span>`}</p>
-        <p class="caso-destaque"><strong>${esc(c.destaque)}</strong><span>${esc(tr(c, "destaqueRotulo"))}</span></p>
+        <p class="caso-destaque"><strong>${esc(tr(c, "destaque"))}</strong>${tr(c, "destaqueRotulo") ? `<span>${esc(tr(c, "destaqueRotulo"))}</span>` : ""}</p>
         <ul class="caso-contexto">${contexto}</ul>
         ${numeros ? `<ul class="caso-numeros">${numeros}</ul>` : ""}
         <p class="caso-fechamento">${esc(tr(c, "fechamento"))}</p>
