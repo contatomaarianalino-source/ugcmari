@@ -544,6 +544,18 @@
     </div>
   </section>
 
+  <!-- ================= CASE COM ANÚNCIO ================= -->
+  <section class="secao" id="case-anuncio" aria-labelledby="titulo-case-anuncio" style="padding-top:20px">
+    <div class="container">
+      <div class="cabeca revelar">
+        <span class="mao" data-t="anuncio_mao">conteúdo que performa</span>
+        <h2 id="titulo-case-anuncio" class="titulo-frase" data-t="anuncio_intro">No anúncio, <strong>um vídeo certo vira referência de vendas.</strong></h2>
+      </div>
+      <!-- Os cases vêm do array "casesAnuncio" no script -->
+      <ul class="cases" id="lista-cases-anuncio"></ul>
+    </div>
+  </section>
+
   <!-- ================= CASE DE SUCESSO ================= -->
   <section class="secao" id="case" aria-labelledby="titulo-case" style="padding-top:20px">
     <div class="container">
@@ -820,12 +832,13 @@ const metricas = [
 /* CASES DE SUCESSO: cada item vira um card grande na seção "Números e depoimentos".
    Para incluir outro case, copie o bloco { ... } inteiro, cole depois da vírgula e troque os dados.
    "imagem" é o print dos resultados (vertical, até uns 150 KB). */
-const cases = [
+/* CASES COM ANÚNCIO: mesmo formato dos cases abaixo, aparecem na seção "Resultado com anúncio". */
+const casesAnuncio = [
   {
     marca: "Gocase · Bolsa Joy",
     destaque: "1 vídeo", destaqueRotulo: "virou referência de vendas no TikTok Shop", destaqueRotuloEn: "became the sales reference on TikTok Shop",
-    contexto: ["Vídeo UGC da Bolsa Joy para o TikTok Shop", "As vendas da bolsa dispararam no site da Gocase", "A marca transformou o meu vídeo na referência oficial da campanha \"Postou Joy, Ganhou!\""],
-    contextoEn: ["UGC video of the Joy Bag for TikTok Shop", "Sales of the bag took off on the Gocase website", "The brand turned my video into the official reference for the \"Postou Joy, Ganhou!\" campaign"],
+    contexto: ["Vídeo UGC da Bolsa Joy veiculado como anúncio", "As vendas da bolsa dispararam no site da Gocase", "A marca transformou o meu vídeo na referência oficial da campanha \"Postou Joy, Ganhou!\""],
+    contextoEn: ["UGC video of the Joy Bag run as a paid ad", "Sales of the bag took off on the Gocase website", "The brand turned my video into the official reference for the \"Postou Joy, Ganhou!\" campaign"],
     numeros: [
       { valor: "469", rotulo: "creators replicando o meu vídeo", rotuloEn: "creators replicating my video" },
       { valor: "1", rotulo: "único vídeo", rotuloEn: "single video" }
@@ -834,7 +847,10 @@ const cases = [
     imagem: "case-gocase-joy.jpg",
     alt: "Print da campanha Postou Joy, Ganhou! da Gocase no TikTok Shop, com o meu vídeo da Bolsa Joy como referência e 469 creators participando",
     altEn: "Screenshot of Gocase's Postou Joy, Ganhou! campaign on TikTok Shop, with my Joy Bag video as the reference and 469 creators taking part"
-  },
+  }
+];
+
+const cases = [
   {
     marca: "Grow Now · app",
     destaque: "+1,5M", destaqueRotulo: "de views orgânicas no TikTok", destaqueRotuloEn: "organic views on TikTok",
@@ -930,6 +946,8 @@ const ingles = {
   caso_intro: "Results don't only come from ads: <strong>well made organic content sells too.</strong>",
   caso_cta: "I want these results for my brand",
   case_mao: "real results",
+  anuncio_mao: "content that performs",
+  anuncio_intro: "In ads, <strong>the right video becomes a sales reference.</strong>",
   depoimentos_titulo: "What brands say",
   contato_mao: "your next stamp",
   contato_titulo: "Shall we create together?",
@@ -1072,7 +1090,7 @@ function montarListas() {
   $("#lista-metricas").innerHTML = metricas.map((m) =>
     `<li class="metrica cartao revelar">${numeroContador(m)}<span>${esc(tr(m, "rotulo"))}</span></li>`).join("");
 
-  $("#lista-cases").innerHTML = cases.map((c) => {
+  const cardCase = (c) => {
     const contexto = (emIngles() && c.contextoEn ? c.contextoEn : c.contexto).map((t) => `<li>${esc(t)}</li>`).join("");
     const numeros = (c.numeros || []).map((n) => `<li><strong>${esc(n.valor)}</strong><span>${esc(tr(n, "rotulo"))}</span></li>`).join("");
     return `<li class="caso cartao revelar">
@@ -1085,7 +1103,9 @@ function montarListas() {
       </div>
       <img class="caso-print" src="${esc(c.imagem)}" alt="${esc(tr(c, "alt"))}" width="575" height="900" loading="lazy">
     </li>`;
-  }).join("");
+  };
+  $("#lista-cases-anuncio").innerHTML = casesAnuncio.map(cardCase).join("");
+  $("#lista-cases").innerHTML = cases.map(cardCase).join("");
 
   $("#lista-depoimentos").innerHTML = depoimentos.map((d) => {
     const avatar = (d.logo !== undefined && d.logo !== null)
