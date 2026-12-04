@@ -849,7 +849,6 @@ const casesAnuncio = [
       { valor: "469", rotulo: "creators replicando o meu vídeo", rotuloEn: "creators replicating my video" },
       { valor: "1", rotulo: "único vídeo", rotuloEn: "single video" }
     ],
-    fechamento: "Virou modelo para outras creators.", fechamentoEn: "It became the model for other creators.",
     imagem: "case-gocase-joy.jpg",
     alt: "Print da campanha Postou Joy, Ganhou! da Gocase no TikTok Shop, com o meu vídeo da Bolsa Joy como referência e 469 creators participando",
     altEn: "Screenshot of Gocase's Postou Joy, Ganhou! campaign on TikTok Shop, with my Joy Bag video as the reference and 469 creators taking part"
@@ -1105,7 +1104,7 @@ function montarListas() {
         <p class="caso-destaque"><strong>${esc(tr(c, "destaque"))}</strong>${tr(c, "destaqueRotulo") ? `<span>${esc(tr(c, "destaqueRotulo"))}</span>` : ""}</p>
         <ul class="caso-contexto">${contexto}</ul>
         ${numeros ? `<ul class="caso-numeros">${numeros}</ul>` : ""}
-        <p class="caso-fechamento">${esc(tr(c, "fechamento"))}</p>
+        ${c.fechamento ? `<p class="caso-fechamento">${esc(tr(c, "fechamento"))}</p>` : ""}
       </div>
       <img class="caso-print" src="${esc(c.imagem)}" alt="${esc(tr(c, "alt"))}" width="575" height="900" loading="lazy">
     </li>`;
