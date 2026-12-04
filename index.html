@@ -333,7 +333,11 @@
   #lista-cases .caso{display:flex;flex-direction:column;gap:24px}
   #lista-cases .caso-numeros{grid-template-columns:repeat(2,1fr)}
   /* Prints com o mesmo tamanho e encostados no pé do card, para ficarem alinhados lado a lado */
-  #lista-cases .caso-print{max-width:260px;margin-top:auto;align-self:center;aspect-ratio:575/900;object-fit:cover;object-position:top}
+  #lista-cases .caso-print{max-width:260px;align-self:center;aspect-ratio:575/900;object-fit:cover;object-position:top}
+  /* Texto alinhado entre os dois cards: mesma altura na linha da marca e etiqueta de fechamento no pé do texto */
+  #lista-cases .caso-texto{flex:1;display:flex;flex-direction:column}
+  #lista-cases .caso-marca{min-height:64px}
+  #lista-cases .caso-fechamento{margin-top:auto;align-self:flex-start}
   .cabeca h2.titulo-frase{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.2}
   .cabeca h2.titulo-frase strong{color:#8b6a52}
   .depoimentos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
