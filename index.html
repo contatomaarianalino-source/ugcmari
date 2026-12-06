@@ -166,7 +166,7 @@
   .esteira-trilho li{flex:none;margin-right:22px;width:120px;height:120px;border-radius:50%;padding:8px;background:var(--papel);border:2px solid rgba(107,74,53,.16);box-shadow:0 8px 20px -14px rgba(74,50,36,.5)}
   /* As logos ficam todas numa imagem só (marcas.jpg), uma ao lado da outra.
      Ao adicionar logos, troque o número depois de ?v= para o navegador buscar a imagem nova */
-  .logo-marca{display:block;width:100%;height:100%;border-radius:50%;background:url("marcas.jpg?v=28") 0 0 / auto 100% no-repeat}
+  .logo-marca{display:block;width:100%;height:100%;border-radius:50%;background:url("marcas.jpg?v=29") 0 0 / auto 100% no-repeat}
   @keyframes esteira{to{transform:translateX(-50%)}}
   @media (max-width: 520px){ .esteira-trilho li{width:96px;height:96px;padding:6px;margin-right:16px} }
   @media (prefers-reduced-motion: reduce){
@@ -711,6 +711,7 @@
    "Marca parceira" são as logos que só têm símbolo: troque pelo nome real quando souber. */
 const marcas = [
   { nome: "L'Oréal Elseve",     logo: 0 },
+  { nome: "Braé Hair Care",     logo: 28 },
   { nome: "Lar",                logo: 1 },
   { nome: "Marca parceira",     logo: 2 },
   { nome: "Marca parceira",     logo: 3 },
@@ -739,7 +740,7 @@ const marcas = [
   { nome: "Coala Home",         logo: 26 },
   { nome: "Tropical",           logo: 27 }
 ];
-const TOTAL_LOGOS = 28; /* quantas logos existem na imagem marcas.jpg */
+const TOTAL_LOGOS = 29; /* quantas logos existem na imagem marcas.jpg */
 
 /* VERSÃO EM INGLÊS
    Nas listas abaixo, os campos que terminam em "En" são o texto em inglês daquele item
